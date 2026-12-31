@@ -1,59 +1,86 @@
-const ui = document.getElementById("ui");
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy New Year Heart</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: #0d0d1a;
+      font-family: sans-serif;
+    }
 
-function heart(t) {
-  return {
-    x: 16 * Math.pow(Math.sin(t), 3),
-    y:
-      13 * Math.cos(t) -
-      5 * Math.cos(2 * t) -
-      2 * Math.cos(3 * t) -
-      Math.cos(4 * t)
-  };
-}
+    #ui {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
 
-const words = [];
-const COUNT = 120;
+    .love {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 14px;
+      font-weight: bold;
+      white-space: nowrap;
+      transform: translate(-50%, -50%);
+      text-shadow: 0 0 8px rgba(255, 77, 109, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div id="ui"></div>
 
-for (let i = 0; i < COUNT; i++) {
-  const span = document.createElement("span");
-  span.className = "love";
-  span.textContent = "Happy New Year";
-  ui.appendChild(span);
-  words.push(span);
-}
+  <script>
+    const ui = document.getElementById("ui");
 
-let offset = 0;
+    function heart(t) {
+      return {
+        x: 16 * Math.pow(Math.sin(t), 3),
+        y:
+          13 * Math.cos(t) -
+          5 * Math.cos(2 * t) -
+          2 * Math.cos(3 * t) -
+          Math.cos(4 * t)
+      };
+    }
 
-function animate() {
-  const scale =
-    Math.min(window.innerWidth, window.innerHeight) / 45;
+    const words = [];
+    const COUNT = 120;
 
-  const cx = window.innerWidth / 2;
-  const cy = window.innerHeight / 2;
+    for (let i = 0; i < COUNT; i++) {
+      const span = document.createElement("span");
+      span.className = "love";
+      span.textContent = "Happy New Year";
+      ui.appendChild(span);
+      words.push(span);
+    }
 
-  words.forEach((el, i) => {
-    const t = (i / COUNT) * Math.PI * 2 + offset;
+    let offset = 0;
 
-    const p = heart(t);
+    function animate() {
+      const scale = Math.min(window.innerWidth, window.innerHeight) / 45;
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
 
-    const layer = Math.floor(i / 20);
+      words.forEach((el, i) => {
+        const t = (i / COUNT) * Math.PI * 2 + offset;
+        const p = heart(t);
+        const layer = Math.floor(i / 20);
 
-const x =
-  cx +
-  p.x * scale +
-  layer * 15;
+        const x = cx + p.x * scale + layer * 15;
+        const y = cy - p.y * scale + layer * 15;
 
-const y =
-  cy -
-  p.y * scale +
-  layer * 15;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+      });
 
-    el.style.left = `${x}px`;
-    el.style.top = `${y}px`;
-  });
+      offset += 0.01;
+      requestAnimationFrame(animate);
+    }
 
-  offset += 0.01;
-  requestAnimationFrame(animate);
-}
-
-animate();
+    animate();
+  </script>
+</body>
+</html>
